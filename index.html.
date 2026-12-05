@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOU CANNOT ESCAPE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050505;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  padding: 25px;
+  animation: appear 2s ease;
+}
+
+.face {
+  width: 220px;
+  height: 220px;
+  margin: 20px auto 35px;
+  background: #e8e8e8;
+  border-radius: 48% 48% 45% 45%;
+  position: relative;
+  box-shadow: 0 0 35px #ffffff30;
+}
+
+.eye {
+  position: absolute;
+  top: 65px;
+  width: 32px;
+  height: 45px;
+  background: black;
+  border-radius: 50%;
+}
+
+.eye.left {
+  left: 48px;
+}
+
+.eye.right {
+  right: 48px;
+}
+
+.smile {
+  position: absolute;
+  width: 145px;
+  height: 55px;
+  left: 38px;
+  bottom: 35px;
+  border-bottom: 12px solid black;
+  border-radius: 0 0 80% 80%;
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 5px;
+  animation: glitch 1.5s infinite;
+}
+
+p {
+  color: #aaa;
+  letter-spacing: 3px;
+}
+
+button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 14px 25px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: none; }
+  92% { transform: translateX(4px); }
+  94% { transform: translateX(-4px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body.scary {
+  animation: flash .15s infinite;
+}
+
+@keyframes flash {
+  0%, 100% { background: #050505; }
+  50% { background: #181818; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="face">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="smile"></div>
+  </div>
+
+  <h1>YOU CANNOT ESCAPE</h1>
+  <p>I'M ALWAYS WATCHING YOU.</p>
+
+  <button onclick="startEffect()">DO YOU SEE ME?</button>
+  <button onclick="stopEffect()">STOP SOUND</button>
+</div>
+
+<script>
+let audioContext;
+let oscillator;
+let gain;
+
+function startEffect() {
+  document.body.classList.add("scary");
+
+  if (audioContext) return;
+
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  oscillator = audioContext.createOscillator();
+  gain = audioContext.createGain();
+
+  oscillator.type = "sawtooth";
+  oscillator.frequency.value = 75;
+  gain.gain.value = 0.035;
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+}
+
+function stopEffect() {
+  document.body.classList.remove("scary");
+
+  if (oscillator) {
+    oscillator.stop();
+    oscillator = null;
+  }
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+}
+</script>
+</body>
+</html>
